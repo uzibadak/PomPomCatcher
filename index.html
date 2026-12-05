@@ -1,0 +1,982 @@
+<!doctype html>
+<html lang="ko">
+ <head>
+  <meta charset="utf-8"/>
+  <meta content="width=device-width,initial-scale=1" name="viewport"/>
+  <title>
+   LOVE CATCHER ♡ 50 DAYS
+  </title>
+  <style>
+   
+    @import url('https://fonts.googleapis.com/css2?family=Jua&family=Press+Start+2P&display=swap');
+    :root {
+        --ink:#695b86;
+        --pink:#ffc4df;
+        --blue:#b8e6fb;
+        --cream:#fffaf6
+    }
+    * {
+        box-sizing:border-box
+    }
+    body {
+        margin:0;
+        color:var(--ink);
+        font-family:'Jua',system-ui,sans-serif;
+        background:radial-gradient(circle at 10% 10%,#fff 0 2%,transparent 2.3%),linear-gradient(145deg,#ffecf6,#e1f5ff 52%,#fff1fa);
+        min-height:100vh
+    }
+    body:before {
+        content:'✦  ♡  ✧  🫧  ✦  ♡  ✧';
+        position:fixed;
+        inset:0;
+        pointer-events:none;
+        color:#fff9;
+        letter-spacing:45px;
+        line-height:130px;
+        font-size:22px;
+        overflow:hidden
+    }
+    button {
+        font:inherit;
+        cursor:pointer
+    }
+    header {
+        text-align:center;
+        padding:32px 15px 12px
+    }
+    header .tiny {
+        font:10px 'Press Start 2P',monospace;
+        color:#c48fac;
+        letter-spacing:1px
+    }
+    h1 {
+        margin:12px 0 3px;
+        font-size:clamp(30px,6vw,52px);
+        color:#ec88b4;
+        text-shadow:3px 3px 0 white
+    }
+    header p {
+        margin:5px;
+        color:#8b86a5
+    }
+    .layout {
+        max-width:1080px;
+        margin:10px auto 50px;
+        padding:0 18px;
+        display:grid;
+        grid-template-columns:minmax(310px,1fr) minmax(290px,.9fr);
+        gap:22px;
+        align-items:start
+    }
+    .panel {
+        border:4px solid white;
+        border-radius:25px;
+        background:#ffffffc9;
+        box-shadow:0 9px 0 #d6c4e5,0 18px 35px #9d8cb331;
+        padding:18px
+    }
+    .panel h2 {
+        font-size:22px;
+        margin:0 0 12px
+    }
+    .machine {
+        position:relative;
+        margin:auto;
+        max-width:460px;
+        background:#f7accd;
+        border:7px solid #fff4fb;
+        border-radius:25px 25px 35px 35px;
+        box-shadow:inset 0 0 0 5px #ed92be,0 9px 0 #d88fb8;
+        padding:18px 17px 20px
+    }
+    .sign {
+        text-align:center;
+        color:#fff;
+        font:13px 'Press Start 2P',monospace;
+        text-shadow:2px 2px #c87ca7;
+        margin:0 0 12px
+    }
+    .glass {
+        height:290px;
+        position:relative;
+        overflow:hidden;
+        border:7px solid #fff;
+        border-radius:15px;
+        background:linear-gradient(#d3f5ff,#e7f7ff 70%,#d1eaff);
+        box-shadow:inset 0 0 0 3px #a9d8ef
+    }
+    .glass:before {
+        content:'✧　✦　　 ♡　✧　　✦';
+        position:absolute;
+        inset:20px 5px;
+        color:#fff;
+        font-size:26px;
+        letter-spacing:20px
+    }
+    .glass:after {
+        content:'';
+        position:absolute;
+        bottom:0;
+        left:0;
+        right:0;
+        height:35px;
+        background:repeating-linear-gradient(90deg,#b9d6f1 0 18px,#cce6f7 18px 36px);
+        border-top:5px solid #fff
+    }
+    .rope {
+        position:absolute;
+        top:0;
+        left:50%;
+        width:7px;
+        height:75px;
+        background:repeating-linear-gradient(#b5a4c8 0 8px,#f8f1ff 8px 13px);
+        transform:translateX(-50%);
+        z-index:4;
+        transition:left .55s,height .55s
+    }
+    .claw {
+        position:absolute;
+        top:65px;
+        left:50%;
+        transform:translateX(-50%);
+        z-index:5;
+        color:#9182b7;
+        font-size:38px;
+        line-height:1;
+        transition:left .55s,top .55s
+    }
+    .claw.drop {
+        top:158px
+    }
+    .rope.drop {
+        height:168px
+    }
+    .toys {
+        position:absolute;
+        bottom:27px;
+        left:12px;
+        right:12px;
+        display:grid;
+        grid-template-columns:repeat(4,1fr);
+        gap:8px;
+        z-index:2
+    }
+    .toy {
+        font-size:36px;
+        text-align:center;
+        filter:drop-shadow(2px 4px 0 #9fc1d5);
+        animation:bob 2.2s ease-in-out infinite
+    }
+    .toy:nth-child(2n) {
+        animation-delay:-.8s
+    }
+    @keyframes bob {
+        50% {
+            transform:translateY(-5px) rotate(5deg)
+        }
+    }
+    .controls {
+        display:flex;
+        align-items:center;
+        justify-content:center;
+        gap:12px;
+        margin-top:14px
+    }
+    .move {
+        border:4px solid white;
+        border-radius:14px;
+        background:#d4efff;
+        color:#8075a7;
+        min-width:72px;
+        height:54px;
+        font-size:26px;
+        box-shadow:0 4px 0 #a9c4e6;
+        touch-action:manipulation
+    }
+    .move:active {
+        transform:translateY(3px);
+        box-shadow:0 1px 0 #a9c4e6
+    }
+    .move:disabled {
+        opacity:.45
+    }
+    .position {
+        font-size:13px;
+        color:#fff;
+        background:#b88ac3;
+        padding:10px;
+        border-radius:12px;
+        text-align:center;
+        min-width:100px
+    }
+    .toy.target {
+        filter:drop-shadow(0 0 8px #fff) drop-shadow(0 0 5px #ff7ab5);
+        transform:translateY(-7px)
+    }
+    .machine-bottom {
+        display:flex;
+        align-items:center;
+        justify-content:space-between;
+        gap:12px;
+        margin-top:15px
+    }
+    .slot {
+        background:#ae6f9f;
+        border:5px solid #ffe9f3;
+        border-radius:9px;
+        padding:12px 20px;
+        color:white;
+        font-size:14px
+    }
+    .pull {
+        border:4px solid white;
+        background:#fff0a8;
+        color:#aa728b;
+        padding:14px 22px;
+        border-radius:15px;
+        box-shadow:0 5px 0 #d5a8bd;
+        font-size:20px;
+        transition:transform .1s
+    }
+    .pull:active {
+        transform:translateY(4px);
+        box-shadow:none
+    }
+    .pull:disabled {
+        opacity:.6;
+        cursor:wait
+    }
+    .hint {
+        text-align:center;
+        font-size:14px;
+        margin:18px 0 0;
+        color:#9288a5
+    }
+    .progress {
+        height:16px;
+        background:#f5e7f3;
+        border:3px solid white;
+        border-radius:20px;
+        overflow:hidden;
+        margin:13px 0 7px
+    }
+    .bar {
+        height:100%;
+        background:linear-gradient(90deg,#ffa5cb,#a6ddf9);
+        width:0;
+        transition:width .4s
+    }
+    .count {
+        text-align:right;
+        color:#c188ae
+    }
+    .inventory {
+        display:grid;
+        grid-template-columns:repeat(4,minmax(0,1fr));
+        gap:9px;
+        margin-top:15px
+    }
+    .item {
+        min-height:99px;
+        border:3px solid #fff;
+        border-radius:14px;
+        background:#f5edf7;
+        color:#aaa1b8;
+        padding:10px 3px;
+        display:flex;
+        align-items:center;
+        justify-content:center;
+        flex-direction:column;
+        gap:5px;
+        box-shadow:0 4px 0 #e3d5e8
+    }
+    .item.found {
+        background:#fff1f7;
+        color:#9c749d;
+        box-shadow:0 4px 0 #f3bdd6
+    }
+    .item .emoji {
+        font-size:31px
+    }
+    .item .name {
+        font-size:13px
+    }
+    .item:not(.found) .emoji {
+        filter:grayscale(1);
+        opacity:.4
+    }
+    .item:disabled {
+        cursor:default
+    }
+    .end {
+        margin-top:17px;
+        border:3px dashed #e8a6cb;
+        border-radius:14px;
+        padding:13px;
+        text-align:center;
+        background:#fff6fa
+    }
+    .end button {
+        margin-top:8px;
+        border:0;
+        background:#e99cc4;
+        color:white;
+        padding:11px 18px;
+        border-radius:12px
+    }
+    .end button:disabled {
+        background:#d9cfdb
+    }
+    .reset {
+        display:block;
+        margin:18px auto 0;
+        border:0;
+        background:none;
+        color:#a59aaf;
+        text-decoration:underline;
+        font-size:13px
+    }
+    .overlay {
+        position:fixed;
+        inset:0;
+        background:#54496eaa;
+        display:none;
+        align-items:center;
+        justify-content:center;
+        padding:16px;
+        z-index:20;
+        backdrop-filter:blur(5px)
+    }
+    .overlay.show {
+        display:flex
+    }
+    .modal {
+        position:relative;
+        background:#fffafc;
+        border:6px solid white;
+        border-radius:24px;
+        box-shadow:0 0 0 5px #f2b4d5,0 20px 70px #3e315b70;
+        width:min(540px,100%);
+        max-height:90vh;
+        overflow:auto;
+        padding:25px 24px;
+        text-align:center;
+        animation:pop .35s cubic-bezier(.2,1.4,.5,1)
+    }
+    @keyframes pop {
+        from {
+            transform:scale(.7);
+            opacity:0
+        }
+        to {
+            transform:scale(1);
+            opacity:1
+        }
+    }
+    .close {
+        position:absolute;
+        right:12px;
+        top:10px;
+        border:0;
+        background:#f8d7e8;
+        border-radius:50%;
+        width:34px;
+        height:34px;
+        color:#885f8d;
+        font-size:21px
+    }
+    .modal h2 {
+        color:#e68bb8;
+        font-size:27px;
+        margin:12px 0
+    }
+    .modal p {
+        line-height:1.8;
+        white-space:pre-line
+    }
+    .modal .big {
+        font-size:67px;
+        margin:8px
+    }
+    .flower {
+        width:100%;
+        max-height:420px;
+        object-fit:cover;
+        object-position:center 30%;
+        border-radius:14px;
+        border:4px solid #fff;
+        box-shadow:0 4px 15px #d6b4ce;
+        animation:bloom 1.1s ease both
+    }
+    @keyframes bloom {
+        from {
+            transform:scale(.85);
+            filter:blur(10px);
+            opacity:.2
+        }
+        to {
+            transform:scale(1);
+            filter:blur(0);
+            opacity:1
+        }
+    }
+    .letter {
+        background:#fff3ed;
+        border:2px dashed #f3c8c0;
+        border-radius:10px;
+        padding:18px;
+        margin-top:12px
+    }
+    .stars {
+        font-size:30px;
+        color:#efb1d2;
+        letter-spacing:8px
+    }
+    .footer {
+        text-align:center;
+        color:#ae9bb8;
+        font-size:13px;
+        margin:0 0 25px
+    }
+    @media(max-width:760px) {
+        .layout {
+            grid-template-columns:1fr;
+            max-width:520px
+        }
+        .panel {
+            padding:14px
+        }
+        .glass {
+            height:270px
+        }
+        .toy {
+            font-size:30px
+        }
+        .inventory {
+            gap:6px
+        }
+        .item {
+            min-height:89px
+        }
+        .item .emoji {
+            font-size:27px
+        }
+    }
+    @media(prefers-reduced-motion:reduce) {
+        *,*:before,*:after {
+            animation:none!important;
+            transition:none!important
+        }
+    }
+    /* Compact claw: only the suspended mechanism, without the illustrated rail */
+    .claw-assembly {
+        position:absolute;
+        z-index:6;
+        top:0;
+        left:50%;
+        width:80px;
+        height:105px;
+        transform:translateX(-50%);
+        transition:left .4s ease,top .65s ease;
+        pointer-events:none;
+        filter:drop-shadow(1px 3px 1px #8e8bb48c)
+    }
+    .claw-assembly.drop {
+        top:115px
+    }
+    .claw-cord {
+        position:absolute;
+        top:0;
+        left:37px;
+        width:7px;
+        height:40px;
+        border:2px solid #8877ae;
+        background:repeating-linear-gradient(0deg,#d3c8ff 0 7px,#fff 7px 12px);
+        box-shadow:2px 0 #f5c9e7
+    }
+    .claw-head {
+        position:absolute;
+        top:32px;
+        left:22px;
+        width:36px;
+        height:32px;
+        background:#b9d8ff;
+        border:3px solid #766ca8;
+        border-radius:8px;
+        box-shadow:inset 3px 3px #fff9,3px 3px #e8a8d1
+    }
+    .shell {
+        position:absolute;
+        top:-11px;
+        left:10px;
+        font-size:14px;
+        color:#fff;
+        text-shadow:1px 1px #8d7bb0
+    }
+    .ribbon {
+        position:absolute;
+        top:8px;
+        left:-10px;
+        font-size:30px;
+        line-height:1;
+        filter:drop-shadow(1px 2px #8b79b1)
+    }
+    .hub {
+        position:absolute;
+        top:27px;
+        left:9px;
+        color:#ffe3a6;
+        font-size:13px;
+        text-shadow:1px 1px #7d70a7
+    }
+    .claw-arm {
+        position:absolute;
+        top:63px;
+        width:12px;
+        height:37px;
+        background:linear-gradient(90deg,#aaa7db,#f8f1ff 60%,#b6b3e8);
+        border:3px solid #8074af;
+        border-radius:7px;
+        transform-origin:50% 3px;
+        transition:transform .24s ease
+    }
+    .arm-left {
+        left:20px;
+        transform:rotate(-30deg)
+    }
+    .arm-right {
+        right:20px;
+        transform:rotate(30deg)
+    }
+    .claw-arm i {
+        position:absolute;
+        bottom:-4px;
+        width:17px;
+        height:12px;
+        background:#f4a7d1;
+        border:3px solid #8074af;
+        border-radius:4px;
+        display:block
+    }
+    .arm-left i {
+        left:-9px;
+        transform:rotate(38deg)
+    }
+    .arm-right i {
+        right:-9px;
+        transform:rotate(-38deg)
+    }
+    .claw-assembly.grab .arm-left {
+        transform:rotate(7deg)
+    }
+    .claw-assembly.grab .arm-right {
+        transform:rotate(-7deg)
+    }
+    .caught-toy {
+        position:absolute;
+        top:87px;
+        left:50%;
+        transform:translateX(-50%);
+        font-size:29px;
+        opacity:0;
+        transition:opacity .15s,top .4s;
+        white-space:nowrap
+    }
+    .claw-assembly.carry .caught-toy {
+        opacity:1
+    }
+    @media(max-width:760px) {
+        .claw-assembly.drop {
+            top:100px
+        }
+    }
+  
+  
+    .catch-stage{position:relative}
+    .catch-talk{position:absolute;left:calc(100% + 12px);top:32px;width:155px;padding:12px;background:#fff;border:2px solid #d5c8ed;border-radius:15px;box-shadow:0 4px 12px #9d8cb326;z-index:5;opacity:0;transform:translateY(5px);transition:opacity .25s,transform .25s;pointer-events:none;overflow-wrap:break-word}
+    .catch-talk.active{opacity:1;transform:none}
+    .catch-talk b{display:block;color:#a38bc2;font-size:12px;margin-bottom:5px}
+    .catch-talk:before{content:'';position:absolute;left:-7px;top:20px;width:10px;height:10px;background:white;border-left:2px solid #d5c8ed;border-bottom:2px solid #d5c8ed;transform:rotate(45deg)}
+    @media(min-width:761px){.layout{grid-template-columns:minmax(310px,1fr) minmax(290px,.9fr);gap:185px;max-width:1240px}}
+    @media(max-width:1050px){.layout{gap:22px;max-width:1080px}.catch-talk{position:relative;left:auto;top:auto;width:auto;min-height:64px;margin:12px 0 0}.catch-talk:before{left:24px;top:-7px;transform:rotate(135deg)}}
+    
+.quiz-page{position:relative;padding:12px 30px;min-height:220px;animation:pop .3s ease}
+.quiz-nav{display:flex;justify-content:space-between;align-items:center;margin-top:16px;color:#a38bc2}
+.quiz-nav button,.wish-button{border:0;border-radius:14px;background:#e9dafa;color:#78629e;padding:12px 17px;font:inherit;touch-action:manipulation}
+.quiz-nav button:disabled{visibility:hidden}
+.gift-photo[hidden],.photo-placeholder[hidden],.wish-text[hidden]{display:none!important}
+.gift-photo{display:block;max-width:100%;max-height:320px;object-fit:contain;margin:14px auto;border-radius:12px}
+.photo-placeholder{padding:24px 8px;border:2px dashed #d5c8ed;border-radius:12px;color:#a38bc2;font-size:14px;margin:12px 0}
+.moon-scene{position:relative;overflow:hidden;border-radius:18px;background:linear-gradient(#30274f,#7974ad,#b8d8ee);padding:24px 12px;color:white;min-height:210px}
+.moon-button{border:0;background:none;font-size:76px;filter:drop-shadow(0 0 18px #fff2b0);cursor:pointer}
+.wish-text{color:white;animation:bloom .8s ease both}
+.spark,.petal{position:absolute;pointer-events:none;animation:fall 3s linear both;z-index:2}
+@keyframes fall{from{transform:translateY(-30px) rotate(0deg);opacity:0}20%{opacity:1}to{transform:translateY(350px) rotate(180deg);opacity:0}}
+.flower-scene{position:relative;overflow:hidden;border-radius:14px}
+@media(max-width:480px){.quiz-page{padding:10px 0}.modal{padding:25px 15px}.move{min-width:50px}.position{min-width:75px}.controls{gap:6px}.pull{padding:10px;font-size:16px}.slot{padding:8px}}
+.petal-layer{position:fixed;inset:0;overflow:hidden;pointer-events:none;z-index:30}
+.floating-petal{position:absolute;top:-35px;opacity:0;animation:petalDrift 12s linear infinite;will-change:transform,opacity}
+.floating-petal i{display:block;width:100%;height:100%;background:inherit;border-radius:65% 35% 65% 35% / 75% 45% 55% 25%;box-shadow:inset 1px 1px 3px #ffffff80;animation:petalFlutter 3s ease-in-out infinite alternate}
+@keyframes petalDrift{0%{transform:translate(0,-20px);opacity:0}8%{opacity:.85}25%{transform:translate(var(--sway),25vh)}50%{transform:translate(var(--drift),50vh)}75%{transform:translate(var(--sway2),75vh)}92%{opacity:.8}100%{transform:translate(var(--end),calc(100vh + 65px));opacity:0}}
+@keyframes petalFlutter{0%{transform:rotate(-35deg) rotateY(15deg)}50%{transform:rotate(55deg) rotateY(65deg)}100%{transform:rotate(125deg) rotateY(10deg)}}
+.heart-page-layer{position:fixed;inset:0;overflow:hidden;pointer-events:none;z-index:31}
+.heart-page-layer .charge-burst{animation-duration:2.5s;color:#ec82b4;text-shadow:0 1px 3px #fff8}
+
+.charge-scene{position:relative;overflow:hidden;border-radius:18px;background:#fff0f8;padding:20px 12px;min-height:280px;border:2px solid #f4c6df}
+.charge-heart{font-size:76px;border:0;background:none;touch-action:none;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none;cursor:pointer;filter:drop-shadow(0 5px 8px #e8a1c4)}
+.charge-heart.charging{animation:heartbeat .45s infinite alternate}.charge-meter{height:22px;border:3px solid white;border-radius:20px;background:#eadce9;overflow:hidden}.charge-fill{height:100%;width:0;background:linear-gradient(90deg,#b6dafa,#f28cb9);transition:width .1s}.charge-number{font-size:28px;color:#d36b9e;margin:8px}.charge-scene.overload{animation:chargeShake .12s infinite;background:#ffe1eb}.charge-scene.broken .charge-fill{background:repeating-linear-gradient(45deg,#f58ab3 0 10px,#fff0a8 10px 20px)}.charge-scene.broken .charge-heart{filter:grayscale(.6);transform:rotate(-12deg)}.charge-burst{position:absolute;pointer-events:none;z-index:4;animation:heartBurst 1.8s ease-out both}.charge-retry{border:0;border-radius:12px;padding:10px 16px;background:#e9dafa;color:#78629e}.charge-result[hidden],.charge-retry[hidden]{display:none!important}
+@keyframes heartbeat{to{transform:scale(1.13)}}@keyframes chargeShake{0%,100%{transform:translateX(-3px)}50%{transform:translateX(3px)}}@keyframes heartBurst{0%{transform:translate(0,0) scale(.3);opacity:0}15%{opacity:1}100%{transform:translate(var(--dx),var(--dy)) rotate(var(--rot)) scale(1.2);opacity:0}}
+</style>
+ </head>
+ <body>
+  <header>
+   <div class="tiny">
+    ♡ OUR 50TH DAY ♡
+   </div>
+   <h1>
+    POMPOM CATCHER
+   </h1>
+   <p>
+    바닷속에 숨겨 둔 여덟 개의 마음을 찾아 봐요 🫧
+   </p>
+  </header>
+  <main class="layout">
+   <section class="panel">
+    <h2>
+     🕹️ 보글 씨 특별 인형뽑기
+    </h2>
+    <div class="catch-stage"><div class="machine">
+     <div class="sign">
+      ♡ CATCH CATCH ♡
+     </div>
+     <div class="glass">
+      <div aria-label="거품 달린 도트 집게" class="claw-assembly" id="clawAssembly">
+       <div class="claw-cord">
+       </div>
+       <div class="claw-head">
+        <span class="shell">
+         ♧
+        </span>
+        <span class="ribbon">
+         🫧
+        </span>
+        <span class="hub">
+         ✦
+        </span>
+       </div>
+       <div class="claw-arm arm-left">
+        <i>
+        </i>
+       </div>
+       <div class="claw-arm arm-right">
+        <i>
+        </i>
+       </div>
+       <div class="caught-toy" id="caughtToy">
+       </div>
+      </div>
+      <div class="toys" id="toys">
+      </div>
+     </div>
+     <div class="controls">
+      <button aria-label="집게 왼쪽 이동" class="move" id="left">
+       ◀
+      </button>
+      <span class="position" id="position">
+       위치 2 / 4
+      </span>
+      <button aria-label="집게 오른쪽 이동" class="move" id="right">
+       ▶
+      </button>
+     </div>
+     <div class="machine-bottom">
+      <div class="slot">
+       ♡ GIFT ♡
+      </div>
+      <button class="pull" id="pull">
+       🕹️ 뽑기 START!
+      </button>
+     </div>
+    </div>
+    <div class="catch-talk" id="catchTalk" role="status" aria-live="polite"><b>최월화 ♡</b><span id="catchLine"></span></div></div>
+    <p class="hint" id="hint">
+     ◀ ▶ 버튼으로 집게를 움직이고 뽑기를 눌러요! (키보드 ← → / 스페이스)
+    </p>
+   </section>
+   <section class="panel">
+    <h2>
+     🎀 보글 씨 보물 도감
+    </h2>
+    <div class="progress">
+     <div class="bar" id="bar">
+     </div>
+    </div>
+    <div class="count" id="count">
+     0 / 8 수집 완료
+    </div>
+    <div class="inventory" id="inventory">
+    </div>
+    <p class="hint">
+     모은 보물을 누르면 선물을 다시 볼 수 있어요.
+    </p>
+    <div class="end">
+     <div>
+      🔐 마지막 비밀 선물
+     </div>
+     <small id="endhint">
+      8개의 보물을 모두 모으면 열려요!
+     </small>
+     <br/>
+     <button disabled="" id="ending">
+      ♡ 마지막 선물 열기 ♡
+     </button>
+    </div>
+    <button class="reset" id="reset">
+     처음부터 다시 모으기 ↺
+    </button>
+   </section>
+  </main>
+  <div class="footer">
+   사랑으로 함께한, 또 사랑으로 함께할 날들.
+  </div>
+  <div aria-labelledby="modalTitle" aria-modal="true" class="overlay" id="overlay" role="dialog">
+   <div class="modal">
+    <button aria-label="닫기" class="close" id="close">
+     ×
+    </button>
+    <div id="modalBody">
+    </div>
+   </div>
+  </div>
+  <script>
+   
+    const gifts=[ {
+        icon:'🐚',name:'백사만 앞에서 주운 소라 껍질',title:'흩날리는 꽃잎',kind:'flower',body:'시들지 않는 꽃이 흩날리는 건 어때요?\n이것도 이것대로 예쁘죠?\n꽃이 시들어도 나는 항상 곁에 있을 거예요.'
+    }, {
+        icon:'🦪',name:'당신의 그림 재료가 되어버린 조개',title:'☕🍫🤎',kind:'letter',body:'보글 씨에게.\n\n늘 함께 핫초코를 마시자는 이야기를 할 때마다 행복해요.\n혼자였던 순간을, 함께하는 순간으로 만들어 줘서 고마워요.\n앞으로의 날들도 천천히, 나란히 걸어요.\n\n '
+    }, {
+        icon:'🪼',name:'몽실몽실 해파리',title:'몽실몽실',body:'당신과 대화 중 가장 좋았던 순간은 이거예요!.\n그때의 감정은 영원히 제게 남아있을 거예요.\n♡ '
+    }, {
+        icon:'🫧',name:'보글 씨가 뿜은 거품',title:'보글보글 칭찬 상자',body:'보글 씨 칭찬 다섯 개 시작!\n\n보글 씨는 다정한 사람이에요. 늘 제가 필요할 때 필요한 말을 할 줄 아는 사람이고요. 당신의 그런 다정이 늘 사랑스러워요.\n\n두 번째는, 보글 씨는 귀여운 사람이에요. 애교 섞인 말로 약한 말을 할 때나, 질투를 할 때 얼마나 귀여운지 모르죠?\n\n세 번째는, 기욱 씨는 재밌는 사람인 것 같아요. 가끔 예상 못할 때 T멘트를 치고 들어온다든지.(이건 가끔 열받아서 깨물고 싶어요.) 또 예상치 못할 때 사람을 웃게 만드는 재주가 있어요. 덕분에 항상 웃고 있는 거 알아요?\n\n네 번째는, 늘 헷갈리지 않게 올곧게 애정을 표현해 주는 솔직하고 버팀목 같은 사람이에요. 이런 점은 상냥하다고도 할 수 있겠네요. 늘 당신에게서 흔들리지 않는 애정을 느끼고, 옆에 있으면 내가 정말 사랑 받는 걸 느껴요. 고마워요.\n\n다섯 번째! 존재♥!\n하하, 방금 웃었어요? 그치만 이건 정말 칭찬이에요. 기욱 씨의 존재 자체가 늘 바다의 윤슬처럼 반짝거려요. 존재만으로도 늘 나의 행복이 돼요. 기욱 씨는 늘 내 최고의 사람이에요. 자랑스러운 사람이고요.\n\n 내 칭찬이 마음에 들었어요? 🫧'
+    }, {
+        icon:'⭐',name:'바다 속에서 같이 구경한 불가사리',title:'특별 쿠폰',body:'🎟️최월화 자유 이용권 1장!\n유효기간: 언제까지나(반품 안됨! 안된다고 했음!)\n사용 방법: 내게 와서 이야기해요. 기욱 씨가 원하는 것은 뭐든 한 가지 이루어줄게요. 마음이든, 갖고 싶었던 선물이든, 혹은 필요한 무엇이든. 이건 비밀인데, 그게 무엇이든 사실 이용권 없이도 다 이루어줄 거예요.'
+    }, {
+        icon:'🐠',name:'파랑이',title:'깜짝 퀴즈',kind:'quiz'
+    }, {
+        icon:'🌙',name:'바다 위에 뜬 달',title:'달에게 소원 빌기',kind:'moon'
+    }, {icon:'💗',name:'최월화 애정 충전기',title:'최월화의 애정 충전기',kind:'charge'}];
+    const KEY='love-catcher-50days-v2';
+    let found=[];
+    try {
+        let v=JSON.parse(localStorage.getItem(KEY)||'[]');
+        if(Array.isArray(v))found=v.filter(i=>Number.isInteger(i)&&i>=0&&i<gifts.length)
+    }
+    catch(e) {
+    }
+    found=[...new Set(found)];
+    let busy=false;
+    let column=1;
+    const $=id=>document.getElementById(id);
+    const lines={start:['이번엔 뽑을 거죠?','언제 나올 거예요!','그걸로 정했어요?','뭐 뽑을 거예요?'],success:['와! 방금 뭐예요?!','오늘은 실력 발휘 좀 하나 봐요!','이러다 내 마음도 뽑겠어요~','! 멋있어요!']};
+    const lastLine={}; let talkTimer;
+    function cheer(type){
+      const pool=lines[type].filter(x=>x!==lastLine[type]);
+      const line=pool[Math.floor(Math.random()*pool.length)];lastLine[type]=line;
+      clearTimeout(talkTimer);$('catchLine').textContent=line;$('catchTalk').classList.add('active');
+      talkTimer=setTimeout(()=>$('catchTalk').classList.remove('active'),type==='success'?5500:3500);
+    }
+    function save() {
+        try {
+            localStorage.setItem(KEY,JSON.stringify(found))
+        }
+        catch(e) {
+        }
+    }
+    function positionClaw() {
+        const x=3+((column+.5)*94/4);
+        $('clawAssembly').style.left=x+'%';
+        $('position').textContent=`위치 ${column+1} / 4`;
+        $('left').disabled=busy||column===0;
+        $('right').disabled=busy||column===3
+    }
+    function move(dir) {
+        if(busy||$('overlay').classList.contains('show'))return;
+        column=Math.max(0,Math.min(3,column+dir));
+        positionClaw()
+    }
+    function render() {
+        $('toys').innerHTML=gifts.map((g,i)=>`<div class="toy ${i%4===column?'target':''}" style="opacity:${found.includes(i)?.28:1}" title="${g.name}">${g.icon}</div>`).join('');
+        positionClaw();
+        $('inventory').innerHTML=gifts.map((g,i)=>`<button class="item ${found.includes(i)?'found':''}" ${found.includes(i)?'':'disabled'} data-id="${i}" aria-label="${g.name} ${found.includes(i)?'수집 완료, 다시 보기':'미수집'}"><span class="emoji">${found.includes(i)?g.icon:'❔'}</span><span class="name">${found.includes(i)?g.name:'???'}</span></button>`).join('');
+        document.querySelectorAll('.item.found').forEach(b=>b.onclick=()=>openGift(+b.dataset.id));
+        $('count').textContent=`${found.length} / ${gifts.length} 수집 완료`;
+        $('bar').style.width=(found.length/gifts.length*100)+'%';
+        $('ending').disabled=found.length!==gifts.length;
+        $('endhint').textContent=found.length===gifts.length?'모든 마음을 찾았어요! 이제 열어 보세요 ♡':`앞으로 ${gifts.length-found.length}개의 보물이 남았어요!`;
+        $('pull').textContent=found.length===gifts.length?'🎉 모두 모았어요!':'🕹️ 뽑기 START!';
+        $('pull').disabled=busy||found.length===gifts.length
+    }
+    function clearPetals(){for(const id of ['pagePetals','pageHearts']){const layer=$(id);if(layer)layer.remove()}}
+    function show(html) {
+        clearPetals();
+        $('modalBody').innerHTML=html;
+        $('overlay').classList.add('show');
+        $('close').focus()
+    }
+
+    function photo(src,label){return `<img class="gift-photo" src="${src}" alt="${label}" onerror="this.hidden=true;this.nextElementSibling.hidden=false" style="max-width:100%"><div class="photo-placeholder" hidden>${label} · ${src}</div>`}
+    function quiz(page=0){
+        const pages=[`<div class="big">❔</div><h2 id="modalTitle">Q. 제가 가~장 좋아하는 보물은 무엇일까요?</h2>`,
+        `<h2 id="modalTitle">정답은, 작은 기욱 씨!</h2>${photo('little-giwook.png','작은 기욱 씨 인형 사진')}`,
+        `<h2 id="modalTitle">하하, 입술 내밀지 말아요.</h2><p>농담이에요. 정답은 바로바로 내 보글 씨, 당신 밖에 없어요.</p>${photo('giwook.png','기욱 씨 사진')}`];
+        show(`<div class="stars">✧ ♡ ✧</div><div class="quiz-page">${pages[page]}<div class="quiz-nav"><button aria-label="이전 페이지" ${page===0?'disabled':''} onclick="quiz(${page-1})">❮</button><span>${page+1} / 3</span><button aria-label="다음 페이지" ${page===2?'disabled':''} onclick="quiz(${page+1})">❯</button></div></div>`);
+    }
+    function particles(target,cls,icons){for(let j=0;j<24;j++){const p=document.createElement('span');p.className=cls;p.textContent=icons[j%icons.length];p.style.left=Math.random()*95+'%';p.style.top='0';p.style.animationDelay=Math.random()*1.5+'s';target.appendChild(p);setTimeout(()=>p.remove(),4800)}}
+    function moon(){show(`<h2 id="modalTitle">달에게 소원 빌기</h2><div class="moon-scene" id="moonScene"><button class="moon-button" id="moonButton" aria-label="달에게 소원 빌기">🌕</button><p id="wishPrompt">달을 눌러 소원을 빌어 봐요.</p><p class="wish-text" id="wishText" hidden>제 소원은, 다음 계절에도 당신과 함께하게 해달라는 거예요.</br>당신은 뭘 빌었어요?</p></div>`);$('moonButton').onclick=()=>{$('wishPrompt').hidden=true;$('wishText').hidden=false;particles($('moonScene'),'spark',['✦','✧','⋆','♡'])}}
+
+    function petalShower(){
+        const layer=document.createElement('div');layer.className='petal-layer';layer.id='pagePetals';layer.setAttribute('aria-hidden','true');document.body.appendChild(layer);
+        for(let j=0;j<48;j++){
+            const p=document.createElement('span'), inner=document.createElement('i');p.className='floating-petal';
+            const size=7+Math.random()*11, drift=(Math.random()-.35)*160;
+            p.style.left=(Math.random()*110-5)+'%';p.style.width=size+'px';p.style.height=size*1.45+'px';
+            p.style.background=['#a6a0e9','#a7d9fa','#c6a8ed','#d4e9ff','#e4c9f5'][j%5];
+            const duration=9+Math.random()*9;p.style.animationDuration=duration+'s';p.style.animationDelay=(-Math.random()*duration)+'s';
+            p.style.setProperty('--sway',(drift*.25+35)+'px');p.style.setProperty('--drift',(drift*.5-25)+'px');p.style.setProperty('--sway2',(drift*.75+35)+'px');p.style.setProperty('--end',drift+'px');
+            inner.style.animationDuration=(2+Math.random()*3)+'s';inner.style.animationDelay=(-Math.random()*3)+'s';p.appendChild(inner);layer.appendChild(p);
+        }
+    }
+
+    function charge(){
+      show(`<div class="stars">♡ 최월화 애정 충전기 ♡</div><h2 id="modalTitle">최월화의 애정 충전소</h2><div class="charge-scene" id="chargeScene"><button class="charge-heart" id="chargeHeart" aria-label="하트를 꾹 눌러 애정 충전">💗</button><div class="charge-meter"><div class="charge-fill" id="chargeFill"></div></div><div class="charge-number" id="chargeNumber">0%</div><p id="chargeStatus">하트를 꾹 눌러 애정을 충전해 주세요!</p><p class="charge-result" id="chargeResult" hidden>고장 났잖아요! 책임져요, 기욱 씨!</p><button class="charge-retry" id="chargeRetry" hidden>다시 충전하기 ↺</button></div>`);
+      const scene=$('chargeScene'), heart=$('chargeHeart'), fill=$('chargeFill'), number=$('chargeNumber'), status=$('chargeStatus');
+      let value=0,timer=null,broken=false,over=false;
+      function stop(){clearInterval(timer);timer=null;heart.classList.remove('charging')}
+      function burst(){
+        const old=$('pageHearts');if(old)old.remove();
+        const layer=document.createElement('div');layer.id='pageHearts';layer.className='heart-page-layer';layer.setAttribute('aria-hidden','true');document.body.appendChild(layer);
+        const r=heart.getBoundingClientRect(),x=r.left+r.width/2,y=r.top+r.height/2,w=window.innerWidth,h=window.innerHeight;
+        for(let j=0;j<72;j++){const p=document.createElement('span');p.className='charge-burst';p.textContent=['♡','💗','💕','💖'][j%4];p.style.left=x+'px';p.style.top=y+'px';p.style.fontSize=(14+Math.random()*25)+'px';p.style.setProperty('--dx',(Math.random()*w-x)+'px');p.style.setProperty('--dy',(Math.random()*h-y)+'px');p.style.setProperty('--rot',(Math.random()*360-180)+'deg');p.style.animationDelay=Math.random()*.65+'s';layer.appendChild(p)}
+        setTimeout(()=>layer.remove(),3300);
+      }
+      function tick(){if(!scene.isConnected||!$('overlay').classList.contains('show')){stop();return}value=Math.min(999,value+(over?47:4));number.textContent=value+'%';fill.style.width=Math.min(value,100)+'%';if(value>=100&&!over){over=true;scene.classList.add('overload');status.textContent='⚠️ 애정 측정 범위 초과! 멈출 수 없어요!'}if(value===999){broken=true;stop();scene.classList.remove('overload');scene.classList.add('broken');heart.textContent='💔';heart.disabled=true;status.textContent='ERROR! 애정 과부하';$('chargeResult').hidden=false;$('chargeRetry').hidden=false;burst()}}
+      function start(){if(broken||timer!==null)return;heart.classList.add('charging');timer=setInterval(tick,65)}
+      function release(){if(!over)stop()}
+      heart.addEventListener('pointerdown',e=>{if(e.button!==0)return;e.preventDefault();heart.setPointerCapture(e.pointerId);start()});
+      ['pointerup','pointercancel','lostpointercapture'].forEach(event=>heart.addEventListener(event,release));
+      heart.addEventListener('keydown',e=>{if(e.key===' '||e.key==='Enter'){e.preventDefault();start()}});heart.addEventListener('keyup',e=>{if(e.key===' '||e.key==='Enter'){e.preventDefault();release()}});heart.addEventListener('blur',release);heart.addEventListener('contextmenu',e=>e.preventDefault());
+      $('chargeRetry').onclick=()=>{stop();charge()};
+    }
+    function openGift(i) {
+        const g=gifts[i];
+        if(g.kind==='quiz')return quiz();
+        if(g.kind==='moon')return moon();
+        if(g.kind==='charge')return charge();
+        let art=g.kind==='flower'?'':`<div class="big">${g.icon}</div>`;
+        let content=g.kind==='letter'?`<div class="letter"><p>${g.body}</p></div>`:`<p>${g.body}</p>`;
+        if(i===1)content+=photo('hotchoco.png','핫초코 커미션 그림');
+        if(i===2)content+=photo('memory.png','가장 좋았던 순간');
+        
+        show(`<div class="stars">✧ ♡ ✧</div>${art}<h2 id="modalTitle">${g.title}</h2>${content}<div class="stars">♡ ✧ ♡</div>`);
+        if(g.kind==='flower')petalShower()
+    }
+    function end() {
+        show(`<div class="stars">✧ ♡ ✧</div><div class="big">🎁</div><h2 id="modalTitle">어라, 벌써 전부 뽑았어요?</h2><p>인형 뽑기 실력이 제법이잖아요~
+그런 당신을 위해 마지막 선물은 조금 특별한 것으로 준비했어요. 당신을 생각하면서 고른 건데, 마음에 들었으면 좋겠어요.
+
+그러니 자, 이제 진짜 선물을 받으러 와요.
+우리의 50일을 축하한다는 말은 기욱 씨에게 직접 전하고 싶으니까요.
+
+기다리고 있을게요.</p><p>— 언제나 당신을 좋아하는 최월화</p>`)
+    }
+    $('ending').onclick=end;
+    $('left').onclick=()=> {
+        move(-1);
+        render()
+    };
+    $('right').onclick=()=> {
+        move(1);
+        render()
+    };
+    $('pull').onclick=()=> {
+        if(busy||found.length===gifts.length)return;
+        busy=true;
+        cheer('start');
+        render();
+        const remaining=gifts.map((_,i)=>i).filter(i=>!found.includes(i));
+        const inColumn=remaining.filter(i=>i%4===column);
+        if(!inColumn.length) {
+            $('hint').textContent='이 위치의 보물은 모두 모았어요! 다른 곳으로 이동해 주세요 ♡';
+            busy=false;
+            render();
+            return
+        }
+        const i=inColumn[Math.floor(Math.random()*inColumn.length)];
+        const assembly=$('clawAssembly');
+        const toy=$('caughtToy');
+        toy.textContent=gifts[i].icon;
+        $('hint').textContent='집게를 펼치고 내려가요… ';
+        assembly.classList.remove('grab','carry','drop');
+        setTimeout(()=>assembly.classList.add('drop'),280);
+        setTimeout(()=> {
+            $('hint').textContent='꼬옥! 보물을 잡았어요 ';
+            assembly.classList.add('grab')
+        },1100);
+        setTimeout(()=> {
+            assembly.classList.add('carry');
+            document.querySelectorAll('.toy')[i].style.visibility='hidden'
+        },1390);
+        setTimeout(()=> {
+            assembly.classList.remove('drop');
+            $('hint').textContent='보물을 들어 올리는 중… ♡'
+        },1610);
+        setTimeout(()=> {
+            assembly.classList.remove('grab');
+            $('hint').textContent='집게를 열어 선물을 꺼내요! '
+        },2380);
+        setTimeout(()=> {
+            assembly.classList.remove('carry');
+            found.push(i);
+            save();
+            render();
+            $('hint').textContent=`짜잔! ${gifts[i].name} 획득! 도감에서 언제든 다시 볼 수 있어요 ♡`;
+            cheer('success');
+            setTimeout(()=>{busy=false;render();openGift(i)},1800)
+        },2780)
+    };
+    $('close').onclick=()=> {
+        $('overlay').classList.remove('show');clearPetals()
+    };
+    $('overlay').onclick=e=> {
+        if(e.target===$('overlay'))$('close').click()
+    };
+    document.addEventListener('keydown',e=> {
+        if(e.key==='Escape')$('close').click();
+        if(e.key==='ArrowLeft') {
+            e.preventDefault();
+            move(-1);
+            render()
+        }
+        if(e.key==='ArrowRight') {
+            e.preventDefault();
+            move(1);
+            render()
+        }
+        if((e.key===' '||e.key==='Enter')&&!$('overlay').classList.contains('show')&&e.target.tagName!=='BUTTON') {
+            e.preventDefault();
+            $('pull').click()
+        }
+    });
+    $('reset').onclick=()=> {
+        if(confirm('수집한 보물을 모두 초기화할까요?')) {
+            found=[];
+            save();
+            render();
+            $('hint').textContent='새로운 보물 찾기를 시작해요 ♡'
+        }
+    };
+    render();
+  
+  </script>
+ </body>
+</html>
