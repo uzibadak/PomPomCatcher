@@ -738,6 +738,7 @@
   </main>
   <div class="footer">
    사랑으로 함께한, 또 사랑으로 함께할 날들.
+   <div style="font-size:11px;margin-top:8px">이 페이지는 접속 및 게임·선물 이용 기록을 저장합니다.</div>
   </div>
   <div aria-labelledby="modalTitle" aria-modal="true" class="overlay" id="overlay" role="dialog">
    <div class="modal">
@@ -766,6 +767,12 @@
         icon:'🌙',name:'바다 위에 뜬 달',title:'달에게 소원 빌기',kind:'moon'
     }, {icon:'💗',name:'최월화 애정 충전기',title:'최월화의 애정 충전기',kind:'charge'}];
     const KEY='love-catcher-50days-v2';
+    const logUrl='https://teuayaqqhcyvmilbtaba.supabase.co/rest/v1/catcher_logs';
+    const logKey='sb_publishable__evKo2O5A5pOK4_nU0QG2A_PniKecHL';
+    const logSession=globalThis.crypto?.randomUUID?.() || Date.now().toString(36)+Math.random().toString(36).slice(2);
+    function logEvent(event_type,gift_name=null,details={}){
+      try { fetch(logUrl,{method:'POST',headers:{apikey:logKey,'Content-Type':'application/json',Prefer:'return=minimal'},body:JSON.stringify({session_id:logSession,event_type,gift_name,details}),keepalive:true}).then(r=>{if(!r.ok)console.warn('Event logging failed',r.status)}).catch(()=>{}); } catch(e){}
+    }
     let found=[];
     try {
         let v=JSON.parse(localStorage.getItem(KEY)||'[]');
@@ -808,7 +815,7 @@
         $('toys').innerHTML=gifts.map((g,i)=>`<div class="toy ${i%4===column?'target':''}" style="opacity:${found.includes(i)?.28:1}" title="${g.name}">${g.icon}</div>`).join('');
         positionClaw();
         $('inventory').innerHTML=gifts.map((g,i)=>`<button class="item ${found.includes(i)?'found':''}" ${found.includes(i)?'':'disabled'} data-id="${i}" aria-label="${g.name} ${found.includes(i)?'수집 완료, 다시 보기':'미수집'}"><span class="emoji">${found.includes(i)?g.icon:'❔'}</span><span class="name">${found.includes(i)?g.name:'???'}</span></button>`).join('');
-        document.querySelectorAll('.item.found').forEach(b=>b.onclick=()=>openGift(+b.dataset.id));
+        document.querySelectorAll('.item.found').forEach(b=>b.onclick=()=>openGift(+b.dataset.id,true));
         $('count').textContent=`${found.length} / ${gifts.length} 수집 완료`;
         $('bar').style.width=(found.length/gifts.length*100)+'%';
         $('ending').disabled=found.length!==gifts.length;
@@ -826,13 +833,14 @@
 
     function photo(src,label){return `<img class="gift-photo" src="${src}" alt="${label}" onerror="this.hidden=true;this.nextElementSibling.hidden=false" style="max-width:100%"><div class="photo-placeholder" hidden>${label} · ${src}</div>`}
     function quiz(page=0){
+        logEvent('quiz_page',gifts[5].name,{page:page+1});
         const pages=[`<div class="big">❔</div><h2 id="modalTitle">Q. 제가 가~장 좋아하는 보물은 무엇일까요?</h2>`,
         `<h2 id="modalTitle">정답은, 작은 기욱 씨!</h2>${photo('little-giwook.png','작은 기욱 씨 인형 사진')}`,
         `<h2 id="modalTitle">하하, 입술 내밀지 말아요.</h2><p>농담이에요. 정답은 바로바로 내 보글 씨, 당신 밖에 없어요.</p>${photo('giwook.png','기욱 씨 사진')}`];
         show(`<div class="stars">✧ ♡ ✧</div><div class="quiz-page">${pages[page]}<div class="quiz-nav"><button aria-label="이전 페이지" ${page===0?'disabled':''} onclick="quiz(${page-1})">❮</button><span>${page+1} / 3</span><button aria-label="다음 페이지" ${page===2?'disabled':''} onclick="quiz(${page+1})">❯</button></div></div>`);
     }
     function particles(target,cls,icons){for(let j=0;j<24;j++){const p=document.createElement('span');p.className=cls;p.textContent=icons[j%icons.length];p.style.left=Math.random()*95+'%';p.style.top='0';p.style.animationDelay=Math.random()*1.5+'s';target.appendChild(p);setTimeout(()=>p.remove(),4800)}}
-    function moon(){show(`<h2 id="modalTitle">달에게 소원 빌기</h2><div class="moon-scene" id="moonScene"><button class="moon-button" id="moonButton" aria-label="달에게 소원 빌기">🌕</button><p id="wishPrompt">달을 눌러 소원을 빌어 봐요.</p><p class="wish-text" id="wishText" hidden>제 소원은, 다음 계절에도 당신과 함께하게 해달라는 거예요.</br>당신은 뭘 빌었어요?</p></div>`);$('moonButton').onclick=()=>{$('wishPrompt').hidden=true;$('wishText').hidden=false;particles($('moonScene'),'spark',['✦','✧','⋆','♡'])}}
+    function moon(){show(`<h2 id="modalTitle">달에게 소원 빌기</h2><div class="moon-scene" id="moonScene"><button class="moon-button" id="moonButton" aria-label="달에게 소원 빌기">🌕</button><p id="wishPrompt">달을 눌러 소원을 빌어 봐요.</p><p class="wish-text" id="wishText" hidden>제 소원은, 다음 계절에도 당신과 함께하게 해달라는 거예요.</br>당신은 뭘 빌었어요?</p></div>`);$('moonButton').onclick=()=>{logEvent('moon_wish',gifts[6].name);$('wishPrompt').hidden=true;$('wishText').hidden=false;particles($('moonScene'),'spark',['✦','✧','⋆','♡'])}}
 
     function petalShower(){
         const layer=document.createElement('div');layer.className='petal-layer';layer.id='pagePetals';layer.setAttribute('aria-hidden','true');document.body.appendChild(layer);
@@ -859,16 +867,17 @@
         for(let j=0;j<72;j++){const p=document.createElement('span');p.className='charge-burst';p.textContent=['♡','💗','💕','💖'][j%4];p.style.left=x+'px';p.style.top=y+'px';p.style.fontSize=(14+Math.random()*25)+'px';p.style.setProperty('--dx',(Math.random()*w-x)+'px');p.style.setProperty('--dy',(Math.random()*h-y)+'px');p.style.setProperty('--rot',(Math.random()*360-180)+'deg');p.style.animationDelay=Math.random()*.65+'s';layer.appendChild(p)}
         setTimeout(()=>layer.remove(),3300);
       }
-      function tick(){if(!scene.isConnected||!$('overlay').classList.contains('show')){stop();return}value=Math.min(999,value+(over?47:4));number.textContent=value+'%';fill.style.width=Math.min(value,100)+'%';if(value>=100&&!over){over=true;scene.classList.add('overload');status.textContent='⚠️ 애정 측정 범위 초과! 멈출 수 없어요!'}if(value===999){broken=true;stop();scene.classList.remove('overload');scene.classList.add('broken');heart.textContent='💔';heart.disabled=true;status.textContent='ERROR! 애정 과부하';$('chargeResult').hidden=false;$('chargeRetry').hidden=false;burst()}}
+      function tick(){if(!scene.isConnected||!$('overlay').classList.contains('show')){stop();return}value=Math.min(999,value+(over?47:4));number.textContent=value+'%';fill.style.width=Math.min(value,100)+'%';if(value>=100&&!over){over=true;scene.classList.add('overload');status.textContent='⚠️ 애정 측정 범위 초과! 멈출 수 없어요!'}if(value===999){logEvent('charge_overload',gifts[7].name,{percent:999});broken=true;stop();scene.classList.remove('overload');scene.classList.add('broken');heart.textContent='💔';heart.disabled=true;status.textContent='ERROR! 애정 과부하';$('chargeResult').hidden=false;$('chargeRetry').hidden=false;burst()}}
       function start(){if(broken||timer!==null)return;heart.classList.add('charging');timer=setInterval(tick,65)}
       function release(){if(!over)stop()}
       heart.addEventListener('pointerdown',e=>{if(e.button!==0)return;e.preventDefault();heart.setPointerCapture(e.pointerId);start()});
       ['pointerup','pointercancel','lostpointercapture'].forEach(event=>heart.addEventListener(event,release));
       heart.addEventListener('keydown',e=>{if(e.key===' '||e.key==='Enter'){e.preventDefault();start()}});heart.addEventListener('keyup',e=>{if(e.key===' '||e.key==='Enter'){e.preventDefault();release()}});heart.addEventListener('blur',release);heart.addEventListener('contextmenu',e=>e.preventDefault());
-      $('chargeRetry').onclick=()=>{stop();charge()};
+      $('chargeRetry').onclick=()=>{logEvent('charge_retry',gifts[7].name);stop();charge()};
     }
-    function openGift(i) {
+    function openGift(i,reopen=false) {
         const g=gifts[i];
+        logEvent(reopen?'gift_reopen':'gift_open',g.name,{gift_index:i,title:g.title});
         if(g.kind==='quiz')return quiz();
         if(g.kind==='moon')return moon();
         if(g.kind==='charge')return charge();
@@ -881,6 +890,7 @@
         if(g.kind==='flower')petalShower()
     }
     function end() {
+        logEvent('ending_open');
         show(`<div class="stars">✧ ♡ ✧</div><div class="big">🎁</div><h2 id="modalTitle">어라, 벌써 전부 뽑았어요?</h2><p>인형 뽑기 실력이 제법이잖아요~
 그런 당신을 위해 마지막 선물은 조금 특별한 것으로 준비했어요. 당신을 생각하면서 고른 건데, 마음에 들었으면 좋겠어요.
 
@@ -901,6 +911,7 @@
     $('pull').onclick=()=> {
         if(busy||found.length===gifts.length)return;
         busy=true;
+        logEvent('catch_start',null,{column:column+1});
         cheer('start');
         render();
         const remaining=gifts.map((_,i)=>i).filter(i=>!found.includes(i));
@@ -937,6 +948,8 @@
         setTimeout(()=> {
             assembly.classList.remove('carry');
             found.push(i);
+            logEvent('catch_success',gifts[i].name,{collected:found.length});
+            if(found.length===gifts.length)logEvent('complete');
             save();
             render();
             $('hint').textContent=`짜잔! ${gifts[i].name} 획득! 도감에서 언제든 다시 볼 수 있어요 ♡`;
@@ -969,6 +982,7 @@
     });
     $('reset').onclick=()=> {
         if(confirm('수집한 보물을 모두 초기화할까요?')) {
+            logEvent('reset',null,{previous_count:found.length});
             found=[];
             save();
             render();
@@ -976,6 +990,7 @@
         }
     };
     render();
+    logEvent('visit',null,{collected:found.length});
   
   </script>
  </body>
